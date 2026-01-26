@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>LaMB Web Interface</title>
+    <link rel="stylesheet" href="{% static 'interface/style.css' %}">
+</head>
+<body>
+
+<div class="page-wrapper">
+    <div class="card">
+
+        <!-- Logo -->
+        <img src="{% static 'interface/logo.png' %}" alt="University Logo" class="logo">
+
+        <!-- Heading -->
+        <h1>LaMB Web Interface</h1>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <!-- Pretrained Model -->
+            <div class="form-group">
+                <label for="model">Pretrained Model</label>
+                <select id="model" name="model" required>
+                    <option value="">Select a model</option>
+                    <option value="gpt2">GPT-2</option>
+                    <option value="distilgpt2">DistilGPT-2</option>
+                    <option value="tinyllama">TinyLlama (1.1B)</option>
+                </select>
+            </div>
+
+            <!-- Task Selection -->
+            <div class="form-group">
+                <label>Task</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="task" value="next_token">
+                        Next Token Prediction
+                    </label>
+
+                    <label class="checkbox-item">
+                        <input type="checkbox" name="task" value="embeddings">
+                        Generate Input Embeddings
+                    </label>
+                </div>
+            </div>
+
+            <!-- Input File -->
+            <div class="form-group">
+                <label for="input_file">Input (Text / Image)</label>
+                <input
+                    type="file"
+                    id="input_file"
+                    name="input_file"
+                    accept=".txt,image/*"
+                    required
+                >
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+
+        <!-- ✅ Results appear here -->
+        {% if results %}
+          <h3>Results</h3>
+          <pre>{{ results|safe }}</pre>
+        {% endif %}
+
+    </div>
+</div>
+
+</body>
+</html>
